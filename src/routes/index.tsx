@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { Spotlight } from "@/components/Spotlight";
+import { Projects } from "@/components/Projects";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -24,6 +25,7 @@ function Index() {
       <Navbar />
       <main className="relative z-10">
         <Hero />
+        <Projects />
       </main>
     </div>
   );
