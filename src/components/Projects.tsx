@@ -79,7 +79,7 @@ function ProjectCard({ p, index, onActive }: { p: Project; index: number; onActi
 
 export function Projects() {
   const [active, setActive] = useState(0);
-  const p = projects[active];
+  const p = projects[active] ?? projects[0]!;
   return (
     <section id="projects" aria-labelledby="projects-title" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-24 sm:px-8">
       <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">Selected work</p>
