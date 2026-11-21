@@ -4,6 +4,7 @@ import { Hero } from "@/components/Hero";
 import { Spotlight } from "@/components/Spotlight";
 import { Projects } from "@/components/Projects";
 import { Artifact } from "@/components/Artifact";
+import { Testimonials } from "@/components/Testimonials";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -28,6 +29,7 @@ function Index() {
         <Hero />
         <Projects />
         <Artifact />
+        <Testimonials />
       </main>
     </div>
   );

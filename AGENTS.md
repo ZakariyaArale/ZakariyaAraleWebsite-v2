@@ -31,3 +31,4 @@ use the editor.
 
 - Portfolio sections live as standalone components in src/components and are composed in src/routes/index.tsx — keeps sections modular.
 - Artifact previews use controlled design-system tabs and a shared playback policy; only the visible, active video may play, and reduced motion requires explicit playback.
+- Testimonials keep editable content in a component-local array and use native horizontal scroll snap; touch and keyboard navigation stay browser-native, while desktop arrows scroll by one card.
