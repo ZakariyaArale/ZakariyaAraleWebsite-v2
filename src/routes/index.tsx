@@ -3,6 +3,7 @@ import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { Spotlight } from "@/components/Spotlight";
 import { Projects } from "@/components/Projects";
+import { Artifact } from "@/components/Artifact";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -26,6 +27,7 @@ function Index() {
       <main className="relative z-10">
         <Hero />
         <Projects />
+        <Artifact />
       </main>
     </div>
   );

@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Portfolio sections live as standalone components in src/components and are composed in src/routes/index.tsx — keeps sections modular.
+- Artifact previews use controlled design-system tabs and a shared playback policy; only the visible, active video may play, and reduced motion requires explicit playback.
