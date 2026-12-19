@@ -5,6 +5,8 @@ import { Spotlight } from "@/components/Spotlight";
 import { Projects } from "@/components/Projects";
 import { Artifact } from "@/components/Artifact";
 import { Testimonials } from "@/components/Testimonials";
+import { Contact } from "@/components/Contact";
+import { Footer } from "@/components/Footer";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -30,7 +32,9 @@ function Index() {
         <Projects />
         <Artifact />
         <Testimonials />
+        <Contact />
       </main>
+      <Footer />
     </div>
   );
 }
