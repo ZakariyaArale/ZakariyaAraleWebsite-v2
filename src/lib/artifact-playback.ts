@@ -5,7 +5,7 @@ export function artifactPlaybackPolicy({ active, inView, reducedMotion, manually
   manuallyPlaying: boolean;
 }) {
   return {
-    autoPlay: active && inView && reducedMotion === false,
-    shouldPlay: active && inView && (reducedMotion === false || manuallyPlaying),
+    autoPlay: false,
+    shouldPlay: active && inView && manuallyPlaying,
   };
 }

@@ -4,11 +4,10 @@ import { Pause, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { artifactPlaybackPolicy } from "@/lib/artifact-playback";
-import { PhoneMockup } from "./PhoneMockup";
 
 type Comparison = "before" | "after";
 type ArtifactMedia = { src: string; poster: string };
-const skills = ["Kotlin", "Android SDK", "Jetpack Compose", "TalkBack", "Accessibility", "Git"];
+const skills = ["Kotlin", "Jetpack Compose", "Android Accessibility (TalkBack)", "Android Studio", "Jira"];
 
 function VideoPreview({ media, label, active, inView, reducedMotion }: {
   media?: ArtifactMedia;
@@ -37,7 +36,7 @@ function VideoPreview({ media, label, active, inView, reducedMotion }: {
   }, [policy.shouldPlay, media?.src]);
 
   return (
-    <div className="relative h-full overflow-hidden rounded-[2.3rem] bg-background">
+    <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-border bg-background">
       {media ? (
         <>
           <video
@@ -47,7 +46,7 @@ function VideoPreview({ media, label, active, inView, reducedMotion }: {
             aria-label={`${label}: Wattpad with TalkBack`}
             autoPlay={policy.autoPlay}
             muted loop playsInline preload="metadata"
-            className="h-full w-full rounded-[2.3rem] object-contain"
+            className="h-full w-full rounded-2xl object-contain"
             onLoadedData={() => setLoading(false)}
             onPlaying={() => { setPlaying(true); setLoading(false); }}
             onPause={() => setPlaying(false)}
@@ -95,7 +94,8 @@ export function Artifact({ before, after }: { before?: ArtifactMedia; after?: Ar
         className="border-gradient shadow-artifact rounded-3xl bg-surface p-6 sm:p-10 lg:p-12"
       >
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">Artifact</p>
-        <h2 id="artifact-title" className="text-silver mt-4 max-w-3xl text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">Making Wattpad work with TalkBack</h2>
+        <h2 id="artifact-title" className="text-silver mt-4 max-w-3xl text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">Making Wattpad's Android App Work with TalkBack</h2>
+        <p className="mt-3 font-mono text-xs text-muted-foreground sm:text-sm">Android Engineering Intern · Wattpad · Sep 2026 – Aug 2027 · Last updated Nov 2026</p>
         <Tabs value={active} onValueChange={(value) => { if (value === "before" || value === "after") setActive(value); }} className="mt-8">
           <TabsList aria-label="Wattpad accessibility comparison" className="h-11 rounded-full border border-border bg-surface-2 p-1">
             {(["before", "after"] as const).map((value) => (
@@ -104,22 +104,28 @@ export function Artifact({ before, after }: { before?: ArtifactMedia; after?: Ar
               </TabsTrigger>
             ))}
           </TabsList>
-          <div className={`mt-10 grid items-center gap-10 ${before || after ? "lg:grid-cols-[0.9fr_1.1fr] lg:gap-16" : ""}`}>
+          <div className={`mt-10 grid items-start gap-10 ${before || after ? "lg:grid-cols-[1.25fr_0.75fr] lg:gap-12" : ""}`}>
             {before || after ? (
-              <PhoneMockup>
+              <div>
                 {(["before", "after"] as const).map((value) => {
                   const media = value === "before" ? before : after;
                   return (
-                    <TabsContent key={value} value={value} forceMount hidden={active !== value} className="m-0 h-full data-[state=inactive]:hidden">
+                    <TabsContent key={value} value={value} forceMount hidden={active !== value} className="m-0 data-[state=inactive]:hidden">
                       <VideoPreview {...(media ? { media } : {})} label={value === "before" ? "Before" : "After"} active={active === value} inView={inView} reducedMotion={reducedMotion} />
                     </TabsContent>
                   );
                 })}
-              </PhoneMockup>
+              </div>
             ) : null}
-            <div>
+            <div className="space-y-5">
               <p className="text-base leading-8 text-muted-foreground sm:text-lg">
-                I identified accessibility gaps in the Wattpad experience and improved the interface so it works more reliably with TalkBack. The result is clearer screen-reader output and a more predictable path through key mobile interactions.
+                As an Android engineering intern at Wattpad, I helped make the app work better with assistive technology. My manager audited the app and logged accessibility issues as Jira tickets, and I volunteered to take on about 10 of them, finishing in roughly two weeks alongside other priority projects. Across four screens (login, home, filter stories list, report user/story forms), some UI elements lacked content descriptions, so assistive technologies like TalkBack announced nothing useful. In the video, the create password screen's show/hide password button is read as “unlabeled” before my fix and “show/hide button” after. The fix was one line, pulling a string resource into the button's content description.
+              </p>
+              <p className="text-base leading-8 text-muted-foreground sm:text-lg">
+                The hard part of completing those tickets was the codebase. I had learned Jetpack Compose/Kotlin only three weeks earlier, and Wattpad's codebase was far larger than my previous Android project, SmartAir. To locate UI elements quickly, I traced each user path to its screen (starting from the login screen's buttons instead of blindly searching file names), used an AI tool to find the element in that screen's file, and verified every fix on a physical tablet with TalkBack. A senior engineer approved the changes and they shipped in version 11.42.
+              </p>
+              <p className="text-base leading-8 text-muted-foreground sm:text-lg">
+                This work showed me that a one-line change can decide whether someone can use an app at all. I learned to use AI to navigate large codebases and grew more confident with Jetpack Compose. I also learned to reproduce each bug with TalkBack before fixing it, since a few issues were already resolved and searching first cost me time. I want to carry these habits forward as an Android engineer, maintaining apps that are accessible for everyone.
               </p>
               <ul aria-label="Artifact skills" className="mt-7 flex flex-wrap gap-2">
                 {skills.map((skill) => <li key={skill} className="skill-shine rounded-full border border-border bg-surface-2 px-3 py-1.5 font-mono text-[11px] text-muted-foreground transition-colors hover:text-foreground">{skill}</li>)}

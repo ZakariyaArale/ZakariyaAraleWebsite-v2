@@ -30,7 +30,10 @@ function Index() {
       <main className="relative z-10">
         <Hero />
         <Projects />
-        <Artifact />
+        <Artifact
+          before={{ src: "/video/Accessbility(Before).mp4", poster: "" }}
+          after={{ src: "/video/Accessbility(After).mp4", poster: "" }}
+        />
         <Testimonials />
         <Contact />
       </main>
