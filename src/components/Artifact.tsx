@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import { FileVideo, Pause, Play } from "lucide-react";
+import { Pause, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { artifactPlaybackPolicy } from "@/lib/artifact-playback";
@@ -73,13 +73,7 @@ function VideoPreview({ media, label, active, inView, reducedMotion }: {
             </Button>
           )}
         </>
-      ) : (
-        <div className="flex h-full flex-col items-center justify-center gap-4 px-7 text-center" role="status">
-          <FileVideo aria-hidden className="size-9 text-silver-300" strokeWidth={1} />
-          <span className="font-display text-xl text-foreground">{label}</span>
-          <span className="font-mono text-xs leading-6 text-muted-foreground">Video awaiting upload</span>
-        </div>
-      )}
+      ) : null}
     </div>
   );
 }
@@ -110,19 +104,23 @@ export function Artifact({ before, after }: { before?: ArtifactMedia; after?: Ar
               </TabsTrigger>
             ))}
           </TabsList>
-          <div className="mt-10 grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-            <PhoneMockup>
-              {(["before", "after"] as const).map((value) => {
-                const media = value === "before" ? before : after;
-                return (
-                  <TabsContent key={value} value={value} forceMount hidden={active !== value} className="m-0 h-full data-[state=inactive]:hidden">
-                    <VideoPreview {...(media ? { media } : {})} label={value === "before" ? "Before" : "After"} active={active === value} inView={inView} reducedMotion={reducedMotion} />
-                  </TabsContent>
-                );
-              })}
-            </PhoneMockup>
+          <div className={`mt-10 grid items-center gap-10 ${before || after ? "lg:grid-cols-[0.9fr_1.1fr] lg:gap-16" : ""}`}>
+            {before || after ? (
+              <PhoneMockup>
+                {(["before", "after"] as const).map((value) => {
+                  const media = value === "before" ? before : after;
+                  return (
+                    <TabsContent key={value} value={value} forceMount hidden={active !== value} className="m-0 h-full data-[state=inactive]:hidden">
+                      <VideoPreview {...(media ? { media } : {})} label={value === "before" ? "Before" : "After"} active={active === value} inView={inView} reducedMotion={reducedMotion} />
+                    </TabsContent>
+                  );
+                })}
+              </PhoneMockup>
+            ) : null}
             <div>
-              <p className="text-base leading-8 text-muted-foreground sm:text-lg">[Placeholder: what was wrong, what I changed, and why it matters for users who rely on screen readers.]</p>
+              <p className="text-base leading-8 text-muted-foreground sm:text-lg">
+                I identified accessibility gaps in the Wattpad experience and improved the interface so it works more reliably with TalkBack. The result is clearer screen-reader output and a more predictable path through key mobile interactions.
+              </p>
               <ul aria-label="Artifact skills" className="mt-7 flex flex-wrap gap-2">
                 {skills.map((skill) => <li key={skill} className="skill-shine rounded-full border border-border bg-surface-2 px-3 py-1.5 font-mono text-[11px] text-muted-foreground transition-colors hover:text-foreground">{skill}</li>)}
               </ul>
