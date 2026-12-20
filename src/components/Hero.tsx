@@ -29,9 +29,6 @@ export function Hero() {
           Looking ahead, I’m continuing to grow as a mobile engineer, building and maintaining apps that are accessible and reliable for everyone.
         </motion.p>
         <motion.div {...fade(0.8)} className="mt-10 flex flex-wrap gap-4">
-          <a href="#projects" className="bg-silver rounded-full px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5">
-            View Projects
-          </a>
           <a href="/resume.pdf" download className="border-gradient rounded-full px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-surface-2">
             Download Résumé
           </a>

@@ -2,7 +2,7 @@ import { useRef, useState, type FormEvent, type PointerEvent } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Check, Github, Linkedin, Mail } from "lucide-react";
 
-const emailAddress = "you@email.com";
+const emailAddress = "arale.zakariya123@gmail.com";
 
 type ContactFormData = {
     name: string;
@@ -12,8 +12,10 @@ type ContactFormData = {
 
 type ContactErrors = Partial<Record<keyof ContactFormData, string>>;
 
-async function submitContactForm(_data: ContactFormData): Promise<void> {
-    await new Promise<void>((resolve) => window.setTimeout(resolve, 500));
+async function submitContactForm(data: ContactFormData): Promise<void> {
+    const subject = encodeURIComponent(`Portfolio message from ${data.name}`);
+    const body = encodeURIComponent(`Name: ${data.name}\nEmail: ${data.email}\n\n${data.message}`);
+    window.location.href = `mailto:${emailAddress}?subject=${subject}&body=${body}`;
 }
 
 export function Contact() {
@@ -111,10 +113,10 @@ export function Contact() {
                                 {emailAddress}
                             </button>
                             <nav aria-label="Social links" className="flex items-center gap-2">
-                                <a href="https://github.com/yourusername" target="_blank" rel="noreferrer" aria-label="GitHub profile" className="inline-flex size-11 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-silver-300 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+                                <a href="https://github.com/ZakariyaArale" target="_blank" rel="noreferrer" aria-label="GitHub profile" className="inline-flex size-11 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-silver-300 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
                                     <Github size={19} aria-hidden />
                                 </a>
-                                <a href="https://www.linkedin.com/in/yourusername" target="_blank" rel="noreferrer" aria-label="LinkedIn profile" className="inline-flex size-11 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-silver-300 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+                                <a href="https://www.linkedin.com/in/zakariya-arale/" target="_blank" rel="noreferrer" aria-label="LinkedIn profile" className="inline-flex size-11 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-silver-300 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
                                     <Linkedin size={19} aria-hidden />
                                 </a>
                             </nav>
@@ -170,7 +172,7 @@ export function Contact() {
                                 <button type="submit" disabled={isSubmitting} className="inline-flex min-h-11 items-center justify-center rounded-full border border-silver-300/40 px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-surface-2 disabled:cursor-wait disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
                                     {isSubmitting ? "Sending..." : "Send message"}
                                 </button>
-                                {isSubmitted && <p role="status" className="text-sm text-silver-300">Thanks for reaching out. Your message is ready to connect.</p>}
+                                {isSubmitted && <p role="status" className="text-sm text-silver-300">Thanks for reaching out. Your email app should open with your message ready to send.</p>}
                             </div>
                         </form>
                     </div>

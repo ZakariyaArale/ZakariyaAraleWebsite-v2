@@ -11,10 +11,10 @@ import { Footer } from "@/components/Footer";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "[YOUR NAME] — Mobile Software Engineer" },
-      { name: "description", content: "Android & mobile engineer building apps people love." },
-      { property: "og:title", content: "[YOUR NAME] — Mobile Software Engineer" },
-      { property: "og:description", content: "Android & mobile engineer building apps people love." },
+      { title: "Zakariya Arale — Mobile Software Engineer" },
+      { name: "description", content: "Android & mobile engineer building accessible, reliable apps." },
+      { property: "og:title", content: "Zakariya Arale — Mobile Software Engineer" },
+      { property: "og:description", content: "Android & mobile engineer building accessible, reliable apps." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
