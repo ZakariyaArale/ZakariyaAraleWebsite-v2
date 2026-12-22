@@ -11,9 +11,9 @@ import { Footer } from "@/components/Footer";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Zakariya Arale — Mobile Software Engineer" },
+      { title: "Zakariya Arale" },
       { name: "description", content: "Android & mobile engineer building accessible, reliable apps." },
-      { property: "og:title", content: "Zakariya Arale — Mobile Software Engineer" },
+      { property: "og:title", content: "Zakariya Arale" },
       { property: "og:description", content: "Android & mobile engineer building accessible, reliable apps." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

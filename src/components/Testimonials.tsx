@@ -65,19 +65,16 @@ export function Testimonials() {
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       >
-        <div className="flex items-end justify-between gap-6">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
-              Kind words
-            </p>
             <h2
               id="testimonials-title"
-              className="text-silver mt-4 text-4xl font-semibold sm:text-5xl"
+              className="text-silver text-4xl font-semibold sm:text-5xl"
             >
               Testimonials
             </h2>
           </div>
-          <div className="hidden shrink-0 gap-3 md:flex">
+          <div className="flex shrink-0 justify-end gap-3">
             <Button
               variant="outline"
               size="icon"

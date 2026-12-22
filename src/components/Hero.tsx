@@ -20,7 +20,7 @@ export function Hero() {
           I’m a third year Computer Science (Software Engineering) student at the University of Toronto Scarborough and an Android Engineering Intern at Wattpad, passionate about building impactful, reliable, and accessible software.
           <br />
           <br />
-          At Wattpad, I’m improving how the app works with assistive technology like TalkBack. See one of those fixes and what I learned from it in my featured artifact.
+          At Wattpad, I’m improving how the app works with assistive technology like TalkBack. See one of those fixes and what I learned from it in my <a href="#artifact" className="text-foreground underline underline-offset-4 transition-colors hover:text-silver-300 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">featured artifact</a>.
           <br />
           <br />
           Before Wattpad, I contributed to team and independent software projects, including SmartAir, an app that helps parents manage their child’s health data, and an asynchronous Battleship gaming server. Beyond coding, I’ve been active in extracurriculars and community initiatives across Toronto, and I’m a TA at UofT, where I enjoy helping others with course material.

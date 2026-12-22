@@ -54,3 +54,12 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Contact Form
+
+The contact form sends messages through EmailJS, using the same browser SDK and
+field names as Zakariya-Website. Copy `.env.example` to `.env.local` and set
+`VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, and
+`VITE_EMAILJS_PUBLIC_KEY` from the EmailJS account. The template should use
+`name`, `email`, and `message` variables. Restart the dev server after changing
+environment variables.

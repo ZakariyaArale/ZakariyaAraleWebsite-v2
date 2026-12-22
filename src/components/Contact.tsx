@@ -1,6 +1,7 @@
-import { useRef, useState, type FormEvent, type PointerEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Check, Github, Linkedin, Mail } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
+import emailjs from "@emailjs/browser";
 
 const emailAddress = "arale.zakariya123@gmail.com";
 
@@ -13,47 +14,33 @@ type ContactFormData = {
 type ContactErrors = Partial<Record<keyof ContactFormData, string>>;
 
 async function submitContactForm(data: ContactFormData): Promise<void> {
-    const subject = encodeURIComponent(`Portfolio message from ${data.name}`);
-    const body = encodeURIComponent(`Name: ${data.name}\nEmail: ${data.email}\n\n${data.message}`);
-    window.location.href = `mailto:${emailAddress}?subject=${subject}&body=${body}`;
+    const serviceId = import.meta.env["VITE_EMAILJS_SERVICE_ID"];
+    const templateId = import.meta.env["VITE_EMAILJS_TEMPLATE_ID"];
+    const publicKey = import.meta.env["VITE_EMAILJS_PUBLIC_KEY"];
+
+    if (!serviceId || !templateId || !publicKey) {
+        throw new Error("EmailJS configuration is missing.");
+    }
+
+    await emailjs.send(serviceId, templateId, {
+        name: data.name,
+        email: data.email,
+        message: data.message,
+    }, publicKey);
 }
 
 export function Contact() {
     const reducedMotion = useReducedMotion();
-    const emailButtonRef = useRef<HTMLButtonElement>(null);
     const [values, setValues] = useState<ContactFormData>({ name: "", email: "", message: "" });
     const [errors, setErrors] = useState<ContactErrors>({});
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSubmitted, setIsSubmitted] = useState(false);
-    const [copied, setCopied] = useState(false);
-
-    const handleMagneticMove = (event: PointerEvent<HTMLButtonElement>) => {
-        if (event.pointerType === "touch" || reducedMotion || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-        const bounds = event.currentTarget.getBoundingClientRect();
-        const x = event.clientX - bounds.left - bounds.width / 2;
-        const y = event.clientY - bounds.top - bounds.height / 2;
-        event.currentTarget.style.transform = `translate(${x * 0.12}px, ${y * 0.18}px)`;
-    };
-
-    const handleMagneticLeave = () => {
-        if (emailButtonRef.current) emailButtonRef.current.style.transform = "translate(0, 0)";
-    };
-
-    const handleEmailClick = async () => {
-        try {
-            if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
-            await navigator.clipboard.writeText(emailAddress);
-            setCopied(true);
-            window.setTimeout(() => setCopied(false), 1800);
-        } catch {
-            window.location.href = `mailto:${emailAddress}`;
-        }
-    };
-
+    const [submitError, setSubmitError] = useState(false);
     const updateField = (field: keyof ContactFormData, value: string) => {
         setValues((current) => ({ ...current, [field]: value }));
         setErrors((current) => ({ ...current, [field]: undefined }));
         setIsSubmitted(false);
+        setSubmitError(false);
     };
 
     const validate = (): ContactErrors => {
@@ -74,7 +61,11 @@ export function Contact() {
         try {
             await submitContactForm(values);
             setIsSubmitted(true);
+            setSubmitError(false);
             setValues({ name: "", email: "", message: "" });
+        } catch {
+            setIsSubmitted(false);
+            setSubmitError(true);
         } finally {
             setIsSubmitting(false);
         }
@@ -90,41 +81,12 @@ export function Contact() {
                 transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                 className="relative z-10"
             >
-                <div className="grid gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-end lg:gap-20">
-                    <div>
-                        <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">Contact</p>
-                        <h2 id="contact-title" className="text-silver mt-5 max-w-4xl text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
-                            Let's build something.
-                        </h2>
-                        <p className="mt-6 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">
-                            Open to internships, full-time roles, and collaborations.
-                        </p>
-                        <div className="mt-8 flex flex-wrap items-center gap-5">
-                            <button
-                                ref={emailButtonRef}
-                                type="button"
-                                onClick={handleEmailClick}
-                                onPointerMove={handleMagneticMove}
-                                onPointerLeave={handleMagneticLeave}
-                                className="inline-flex min-h-12 items-center gap-3 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-[transform,background-color] duration-200 hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-                                aria-label={`Copy ${emailAddress} to clipboard`}
-                            >
-                                <Mail size={17} aria-hidden />
-                                {emailAddress}
-                            </button>
-                            <nav aria-label="Social links" className="flex items-center gap-2">
-                                <a href="https://github.com/ZakariyaArale" target="_blank" rel="noreferrer" aria-label="GitHub profile" className="inline-flex size-11 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-silver-300 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
-                                    <Github size={19} aria-hidden />
-                                </a>
-                                <a href="https://www.linkedin.com/in/zakariya-arale/" target="_blank" rel="noreferrer" aria-label="LinkedIn profile" className="inline-flex size-11 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-silver-300 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
-                                    <Linkedin size={19} aria-hidden />
-                                </a>
-                            </nav>
-                        </div>
-                    </div>
-
+                <h2 id="contact-title" className="text-silver text-4xl font-semibold tracking-tight sm:text-5xl">
+                    Get In Touch
+                </h2>
+                <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.7fr)_minmax(16rem,0.8fr)]">
                     <div className="border-gradient relative rounded-2xl bg-background/80 p-5 sm:p-7">
-                        <form noValidate onSubmit={handleSubmit} className="space-y-5">
+                        <form noValidate onSubmit={handleSubmit} className="grid gap-5 md:grid-cols-2">
                             <div>
                                 <label htmlFor="contact-name" className="mb-2 block text-sm font-medium">Name</label>
                                 <input
@@ -154,7 +116,7 @@ export function Contact() {
                                 />
                                 {errors.email && <p id="contact-email-error" className="mt-1.5 text-sm text-red-300" role="alert">{errors.email}</p>}
                             </div>
-                            <div>
+                            <div className="md:col-span-2">
                                 <label htmlFor="contact-message" className="mb-2 block text-sm font-medium">Message</label>
                                 <textarea
                                     id="contact-message"
@@ -168,23 +130,30 @@ export function Contact() {
                                 />
                                 {errors.message && <p id="contact-message-error" className="mt-1.5 text-sm text-red-300" role="alert">{errors.message}</p>}
                             </div>
-                            <div className="flex flex-wrap items-center gap-4 pt-1">
+                            <div className="flex flex-wrap items-center gap-4 pt-1 md:col-span-2">
                                 <button type="submit" disabled={isSubmitting} className="inline-flex min-h-11 items-center justify-center rounded-full border border-silver-300/40 px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-surface-2 disabled:cursor-wait disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
                                     {isSubmitting ? "Sending..." : "Send message"}
                                 </button>
-                                {isSubmitted && <p role="status" className="text-sm text-silver-300">Thanks for reaching out. Your email app should open with your message ready to send.</p>}
+                                {isSubmitted && <p role="status" className="text-sm text-silver-300">Thanks for reaching out. Your message has been sent.</p>}
+                                {submitError && <p role="alert" className="text-sm text-red-300">Could not send your message. Please try again or email me directly.</p>}
                             </div>
                         </form>
                     </div>
+                    <aside aria-label="Contact information" className="border-gradient rounded-2xl bg-background/80 p-5 sm:p-7">
+                        <h3 className="text-lg font-semibold text-foreground">Contact information</h3>
+                        <div className="mt-6 space-y-5">
+                            <a href={`mailto:${emailAddress}`} className="flex min-w-0 items-start gap-3 text-muted-foreground transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
+                                <Mail size={18} className="mt-0.5 shrink-0 text-silver-300" aria-hidden />
+                                <span className="break-all text-sm leading-6">{emailAddress}</span>
+                            </a>
+                            <div className="flex items-start gap-3 text-muted-foreground">
+                                <MapPin size={18} className="mt-0.5 shrink-0 text-silver-300" aria-hidden />
+                                <span className="text-sm leading-6">Toronto, Ontario</span>
+                            </div>
+                        </div>
+                    </aside>
                 </div>
             </motion.div>
-            <div aria-live="polite" aria-atomic="true" className="fixed bottom-6 left-1/2 z-[120] -translate-x-1/2">
-                {copied && (
-                    <span className="inline-flex animate-in fade-in slide-in-from-bottom-2 items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-sm text-foreground shadow-chrome">
-                        <Check size={15} aria-hidden /> Copied
-                    </span>
-                )}
-            </div>
         </section>
     );
 }

@@ -35,3 +35,5 @@ public/projects/
 public/video/
 public/avatar/
 public/resume.pdf
+
+.env.example
