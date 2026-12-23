@@ -16,7 +16,7 @@ export function Footer() {
 
     useEffect(() => {
         if (!showHollowPurple) return;
-        const timeout = window.setTimeout(() => setShowHollowPurple(false), 3000);
+        const timeout = window.setTimeout(() => setShowHollowPurple(false), 5000);
         return () => window.clearTimeout(timeout);
     }, [showHollowPurple]);
 
@@ -51,7 +51,7 @@ export function Footer() {
                     }}
                     className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full border px-4 font-mono text-xs font-semibold tracking-widest transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${gojoTheme ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground hover:border-silver-300 hover:text-foreground"}`}
                 >
-                    JJK
+                    Gojo
                 </button>
             </div>
             {showHollowPurple && (
