@@ -7,13 +7,24 @@
 // the build fails. Never add compression (compressPublicAssets, vite-plugin-compression):
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
+import { env } from "node:process";
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+const repositoryName = env["GITHUB_REPOSITORY"]?.split("/")[1];
+const base =
+  env["GITHUB_ACTIONS"] === "true" && repositoryName
+    ? `/${repositoryName}/`
+    : "/";
+
 export default defineConfig({
-  vite: { optimizeDeps: { include: ["framer-motion"] } },
+  vite: {
+    base,
+    optimizeDeps: { include: ["framer-motion"] },
+  },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    prerender: { enabled: true, crawlLinks: false, failOnError: true },
   },
 });

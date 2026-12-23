@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { publicAsset } from "@/lib/utils";
 
 type Project = { title: string; description: string; tags: string[]; github: string; image: string };
 
@@ -9,28 +10,28 @@ const projects: Project[] = [
     description: "Collaborated with a team of five to build an app that securely helps parents manage their asthmatic child's healthcare data while enabling children to interactively learn and track their lung performance.",
     tags: ["Android", "Java", "XML", "Scrum", "Firebase", "OOP"],
     github: "https://github.com/ZakariyaArale/SmartAir",
-    image: "/projects/project1.png",
+    image: publicAsset("projects/project1.png"),
   },
   {
     title: "Async_Battleship",
     description: "Built a high-performance asynchronous server that manages client connections and synchronizes gameplay to simulate the classic Battleship experience.",
     tags: ["C", "Linux", "Makefile"],
     github: "https://github.com/ZakariyaArale/Async_Battleship",
-    image: "/projects/project2.png",
+    image: publicAsset("projects/project2.png"),
   },
   {
     title: "Cardio_Predictor",
     description: "Engineered a Random Forest machine learning model with scikit-learn to accurately predict cardiovascular disease risk from patient health data.",
     tags: ["Python", "Pandas", "Scikit-Learn", "Matplotlib"],
     github: "https://github.com/ZakariyaArale/Cardio_Predictor",
-    image: "/projects/project3.png",
+    image: publicAsset("projects/project3.png"),
   },
   {
     title: "AccountSim",
     description: "Developed an interactive Java program that simulates secure bank account transactions, including account creation, deposits, withdrawals, interest calculation, and login authentication.",
     tags: ["Java", "OOP"],
     github: "https://github.com/ZakariyaArale/AccountSim",
-    image: "/projects/project4.png",
+    image: publicAsset("projects/project4.png"),
   },
 ];
 

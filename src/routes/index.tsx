@@ -7,6 +7,7 @@ import { Artifact } from "@/components/Artifact";
 import { Testimonials } from "@/components/Testimonials";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
+import { publicAsset } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -31,8 +32,8 @@ function Index() {
         <Hero />
         <Projects />
         <Artifact
-          before={{ src: "/video/Accessbility(Before).mp4", poster: "" }}
-          after={{ src: "/video/Accessbility(After).mp4", poster: "" }}
+          before={{ src: publicAsset("video/Accessbility(Before).mp4"), poster: "" }}
+          after={{ src: publicAsset("video/Accessbility(After).mp4"), poster: "" }}
         />
         <Testimonials />
         <Contact />

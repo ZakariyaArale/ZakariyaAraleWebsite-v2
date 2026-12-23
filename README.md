@@ -48,6 +48,16 @@ npm run lint
 npm run build
 ```
 
-## Deployment
+## Deploying with GitHub Pages
 
-Production builds use the Cloudflare preset through Nitro. Build with `npm run build`, then deploy the prebuilt output with `npx nitro deploy --prebuilt` after configuring Cloudflare credentials.
+The site is statically prerendered and deployed by GitHub Actions when changes are pushed to `main`.
+
+1. In the repository settings, go to **Pages** and set the build and deployment source to **GitHub Actions**.
+2. Under **Settings → Secrets and variables → Actions → Variables**, add:
+   - `VITE_EMAILJS_SERVICE_ID`
+   - `VITE_EMAILJS_TEMPLATE_ID`
+   - `VITE_EMAILJS_PUBLIC_KEY`
+3. Ensure the contents of `public/avatar`, `public/projects`, `public/video`, and `public/resume.pdf` are committed. These assets are required by the site and will be publicly accessible.
+4. Push to `main`. The **Deploy to GitHub Pages** workflow builds and publishes the site.
+
+The workflow sets the repository subpath automatically, so the project works at its GitHub Pages URL.

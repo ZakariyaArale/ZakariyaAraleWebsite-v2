@@ -106,7 +106,6 @@
 }
 
 html[data-theme="gojo"] {
-    --cursor-gojo: url("/gojo-cursor.webp") 32 32;
     cursor: var(--cursor-gojo), auto;
     scrollbar-color: #3978e8 #070b1c;
     scrollbar-width: thin;

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { publicAsset } from "@/lib/utils";
 
 // Testimonials from former collaborators and classmates.
 const testimonials = [
@@ -9,13 +10,13 @@ const testimonials = [
     quote: "Zak is probably the smartest and most hardworking person I know. Super passionate and knowledgeable about anything CS. It was an honour to work with him while taking Theory of Computation.",
     name: "Kevin Yu",
     role: "CS (SWE Co-op) + Math Student @ UTSC",
-    avatar: "/avatar/kevinpfp.png",
+    avatar: publicAsset("avatar/kevinpfp.png"),
   },
   {
     quote: "Zak is genuinely one of the most outstanding people I know, possessing exceptional intelligence and a constant willingness to help others. He was incredibly helpful during the CS and math courses we took together, and he would always take the time to help clarify concepts I didn't initially understand. It truly was a privilege to work with him.",
     name: "Michael Lee",
     role: "CS (Entrepreneurship Co-op) + Stats Student @ UTSC",
-    avatar: "/avatar/michaelpfp.jpg",
+    avatar: publicAsset("avatar/michaelpfp.jpg"),
   },
 ];
 
